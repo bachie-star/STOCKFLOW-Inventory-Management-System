@@ -1,5 +1,6 @@
 import './Reports.css'
 import { formatCurrency } from '../utils/currency.js'
+import { formatTransactionDate, getTransactionDateLabel, parseTransactionDate } from '../utils/dates.js'
 
 function getStockStatus(product) {
   if (product.quantity === 0) return 'out'
@@ -7,19 +8,22 @@ function getStockStatus(product) {
   return 'in'
 }
 
-function Reports({ products, salesHistory, currency = 'USD' }) {
+function Reports({ products, salesHistory, currency = 'USD', dateFormat = 'locale' }) {
   const totalRevenue = salesHistory.reduce((total, sale) => total + sale.total, 0)
   const transactionCount = salesHistory.length
   const averageTransaction = transactionCount ? totalRevenue / transactionCount : 0
 
   const revenueByDate = salesHistory.reduce((totals, sale) => {
-    const saleDate = new Date(sale.date)
-    const label = Number.isNaN(saleDate.getTime()) ? 'Unknown date' : saleDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
-    totals[label] = (totals[label] || 0) + sale.total
+    const saleDate = parseTransactionDate(sale.date)
+    const key = saleDate
+      ? `${saleDate.getFullYear()}-${String(saleDate.getMonth() + 1).padStart(2, '0')}-${String(saleDate.getDate()).padStart(2, '0')}`
+      : 'unknown-date'
+    const existing = totals[key] || { label: getTransactionDateLabel(sale.date, dateFormat), amount: 0, timestamp: saleDate?.getTime() ?? 0 }
+    totals[key] = { ...existing, amount: existing.amount + sale.total }
     return totals
   }, {})
-  const revenueTrend = Object.entries(revenueByDate).reverse().slice(-7)
-  const maxRevenue = Math.max(...revenueTrend.map(([, amount]) => amount), 1)
+  const revenueTrend = Object.values(revenueByDate).sort((a, b) => a.timestamp - b.timestamp).slice(-7)
+  const maxRevenue = Math.max(...revenueTrend.map((item) => item.amount), 1)
 
   const productSales = salesHistory.reduce((totals, sale) => {
     sale.items.forEach((item) => {
@@ -57,10 +61,10 @@ function Reports({ products, salesHistory, currency = 'USD' }) {
           <div className="report-panel-heading"><div><h2>Revenue over time</h2><p>Revenue by transaction date</p></div></div>
           {revenueTrend.length ? (
             <div className="revenue-chart" role="img" aria-label="Bar chart showing revenue by transaction date">
-              {revenueTrend.map(([date, amount]) => <div className="revenue-column" key={date} title={`${date}: ${formatCurrency(amount, currency)}`}>
+              {revenueTrend.map(({ label, amount, timestamp }) => <div className="revenue-column" key={`${label}-${timestamp}`} title={`${label}: ${formatCurrency(amount, currency)}`}>
                 <span className="revenue-bar-value">{formatCurrency(amount, currency)}</span>
                 <div className="revenue-bar-track"><span className="revenue-bar" style={{ height: `${Math.max((amount / maxRevenue) * 100, 4)}%` }} /></div>
-                <span className="revenue-date">{date}</span>
+                <span className="revenue-date">{label}</span>
               </div>)}
             </div>
           ) : <p className="report-empty">Revenue trends will appear after the first completed sale.</p>}
@@ -92,7 +96,7 @@ function Reports({ products, salesHistory, currency = 'USD' }) {
         <article className="report-panel recent-transactions-panel">
           <div className="report-panel-heading"><div><h2>Recent transactions</h2><p>Latest completed sales</p></div></div>
           {salesHistory.length ? <div className="recent-transactions">{salesHistory.slice(0, 5).map((sale) => <div className="recent-transaction" key={sale.id}>
-            <div><strong>{sale.id}</strong><time>{sale.date}</time><p>{sale.items.map((item) => `${item.productName} × ${item.quantity}`).join(', ')}</p></div>
+            <div><strong>{sale.id}</strong><time>{formatTransactionDate(sale.date, dateFormat)}</time><p>{sale.items.map((item) => `${item.productName} × ${item.quantity}`).join(', ')}</p></div>
             <strong className="transaction-amount">{formatCurrency(sale.total, currency)}</strong>
           </div>)}</div> : <p className="report-empty">Completed sales will appear here.</p>}
         </article>

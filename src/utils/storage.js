@@ -29,7 +29,7 @@ function isSalesHistory(value) {
       item && Number.isFinite(item.productId) && typeof item.productName === 'string' &&
       typeof item.sku === 'string' && Number.isFinite(item.unitPrice) &&
       Number.isInteger(item.quantity) && item.quantity > 0 && Number.isFinite(item.subtotal)
-    )) && Number.isFinite(sale.total) && typeof sale.date === 'string'
+    )) && Number.isFinite(sale.total) && (sale.date === undefined || typeof sale.date === 'string')
   ))
 }
 

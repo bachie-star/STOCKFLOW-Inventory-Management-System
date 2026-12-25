@@ -6,17 +6,10 @@ import Sales from './components/Sales.jsx'
 import Reports from './components/Reports.jsx'
 import Settings from './components/Settings.jsx'
 import { formatCurrency } from './utils/currency.js'
+import { isSameLocalDay } from './utils/dates.js'
 import './App.css'
 import { useEffect, useState } from 'react'
 import { loadAppData, saveAppData } from './utils/storage.js'
-
-// Illustrative values only; these are not connected to inventory data.
-const sampleStatistics = [
-  { title: 'Total Products', value: '248', description: 'Illustrative product count', icon: '▣' },
-  { title: 'Stock Value', value: 18420, description: 'Illustrative inventory value', icon: '$' },
-  { title: 'Low Stock Items', value: '12', description: 'Illustrative items to review', icon: '!' },
-  { title: "Today's Sales", value: 1280, description: 'Illustrative daily sales', icon: '↗' },
-]
 
 function App() {
   const [activePage, setActivePage] = useState('Dashboard')
@@ -47,6 +40,10 @@ function App() {
   const lowStockItems = products.filter((product) => (
     product.quantity > 0 && product.quantity <= product.reorderLevel
   )).length
+  const inventoryValue = products.reduce((total, product) => total + product.purchasePrice * product.quantity, 0)
+  const todaysSales = salesHistory.reduce((total, sale) => {
+    return isSameLocalDay(sale.date) ? total + sale.total : total
+  }, 0)
 
   function adjustStock({ productId, adjustmentType, quantity, reason }) {
     const product = products.find((item) => item.id === productId)
@@ -62,7 +59,7 @@ function App() {
       adjustmentType,
       quantity,
       reason,
-      date: new Date().toLocaleString(),
+      date: new Date().toISOString(),
     }, ...current.stockHistory] }))
   }
 
@@ -82,20 +79,17 @@ function App() {
       id: `SALE-${Date.now()}`,
       items,
       total: items.reduce((total, item) => total + item.subtotal, 0),
-      date: new Date().toLocaleString(),
+      date: new Date().toISOString(),
     }, ...current.salesHistory] }))
     return true
   }
 
-  const dashboardStatistics = sampleStatistics.map((statistic) => {
-    if (statistic.title === 'Low Stock Items') {
-      return { ...statistic, value: String(lowStockItems), description: 'Based on shared product quantities' }
-    }
-    if (statistic.title === 'Stock Value' || statistic.title === "Today's Sales") {
-      return { ...statistic, value: formatCurrency(statistic.value, settings.currency) }
-    }
-    return statistic
-  })
+  const dashboardStatistics = [
+    { title: 'Total Products', value: String(products.length), description: 'Products in your catalogue', icon: '▣' },
+    { title: 'Inventory Value', value: formatCurrency(inventoryValue, settings.currency), description: 'Based on purchase price and current stock', icon: '$' },
+    { title: 'Low Stock Items', value: String(lowStockItems), description: 'At or below their reorder level', icon: '!' },
+    { title: "Today's Sales", value: formatCurrency(todaysSales, settings.currency), description: 'Completed sales today', icon: '↗' },
+  ]
 
   return (
     <div className="app-shell">
@@ -106,9 +100,9 @@ function App() {
         ) : activePage === 'Inventory' ? (
           <Inventory products={products} history={stockHistory} onAdjustStock={adjustStock} />
         ) : activePage === 'Sales' ? (
-          <Sales products={products} salesHistory={salesHistory} onCompleteSale={completeSale} currency={settings.currency} />
+          <Sales products={products} salesHistory={salesHistory} onCompleteSale={completeSale} currency={settings.currency} dateFormat={settings.dateFormat} />
         ) : activePage === 'Reports' ? (
-          <Reports products={products} salesHistory={salesHistory} currency={settings.currency} />
+          <Reports products={products} salesHistory={salesHistory} currency={settings.currency} dateFormat={settings.dateFormat} />
         ) : activePage === 'Settings' ? (
           <Settings settings={settings} onUpdateSettings={updateSettings} />
         ) : (
@@ -116,13 +110,13 @@ function App() {
         <header className="page-header">
           <p className="eyebrow">StockFlow overview</p>
           <h1>Dashboard</h1>
-          <p>Welcome to your inventory workspace.</p>
+            <p>Welcome to your inventory workspace.</p>
         </header>
 
         <section className="dashboard-overview" aria-labelledby="overview-heading">
           <div className="section-heading">
             <h2 id="overview-heading">Overview</h2>
-            <p>Sample figures for layout preview only</p>
+            <p>Live overview from your inventory and sales</p>
           </div>
           <div className="stats-grid">
             {dashboardStatistics.map((statistic) => (

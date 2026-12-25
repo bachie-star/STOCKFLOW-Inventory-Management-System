@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import './Sales.css'
 import { formatCurrency } from '../utils/currency.js'
+import { formatTransactionDate } from '../utils/dates.js'
 
-function Sales({ products, salesHistory, onCompleteSale, currency = 'USD' }) {
+function Sales({ products, salesHistory, onCompleteSale, currency = 'USD', dateFormat = 'locale' }) {
   const [cart, setCart] = useState([])
   const [error, setError] = useState('')
 
@@ -107,7 +108,7 @@ function Sales({ products, salesHistory, onCompleteSale, currency = 'USD' }) {
         <div className="sales-history-list">
           {salesHistory.length === 0 ? <p className="sales-history-empty">No completed sales yet.</p> : salesHistory.map((sale) => (
             <article className="sale-history-item" key={sale.id}>
-              <div className="sale-history-summary"><div><h3>{sale.id}</h3><p>{sale.date}</p></div><strong>{formatCurrency(sale.total, currency)}</strong></div>
+              <div className="sale-history-summary"><div><h3>{sale.id}</h3><p>{formatTransactionDate(sale.date, dateFormat)}</p></div><strong>{formatCurrency(sale.total, currency)}</strong></div>
               <ul>{sale.items.map((item, index) => <li key={`${item.productId}-${index}`}><span>{item.productName} · {item.quantity} × {formatCurrency(item.unitPrice, currency)}</span><span>{formatCurrency(item.subtotal, currency)}</span></li>)}</ul>
             </article>
           ))}

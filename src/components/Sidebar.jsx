@@ -3,12 +3,13 @@ import './Sidebar.css'
 const navigationItems = [
   { label: 'Dashboard', symbol: '▦' },
   { label: 'Products', symbol: '▣' },
+  { label: 'Inventory', symbol: '▤' },
   { label: 'Sales', symbol: '↗' },
   { label: 'Reports', symbol: '▤' },
   { label: 'Settings', symbol: '⚙' },
 ]
 
-function Sidebar({ activePage = 'Dashboard' }) {
+function Sidebar({ activePage = 'Dashboard', onNavigate }) {
   return (
     <aside className="sidebar" aria-label="StockFlow sidebar">
       <a className="sidebar-brand" href="#dashboard" aria-label="StockFlow home">
@@ -28,6 +29,10 @@ function Sidebar({ activePage = 'Dashboard' }) {
                   className={`navigation-link${isActive ? ' is-active' : ''}`}
                   href={`#${label.toLowerCase()}`}
                   aria-current={isActive ? 'page' : undefined}
+                  onClick={onNavigate ? (event) => {
+                    event.preventDefault()
+                    onNavigate(label)
+                  } : undefined}
                 >
                   <span className="navigation-icon" aria-hidden="true">{symbol}</span>
                   <span>{label}</span>

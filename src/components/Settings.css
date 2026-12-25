@@ -1,0 +1,33 @@
+.settings-page { max-width: 960px; }
+.settings-header { margin-bottom: 24px; }
+.settings-header h1 { margin: 0 0 8px; color: #172033; font-size: 30px; letter-spacing: -.7px; }
+.settings-header p:last-child { margin: 0; color: #687589; font-size: 15px; }
+.settings-form { overflow: hidden; border: 1px solid #e4eaf1; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(15, 23, 42, .04); }
+.settings-section { padding: 22px 24px; border-bottom: 1px solid #edf0f4; }
+.settings-section-heading { margin-bottom: 17px; }
+.settings-section-heading h2 { margin: 0; color: #172033; font-size: 16px; }
+.settings-section-heading p { margin: 5px 0 0; color: #8490a1; font-size: 12px; }
+.settings-fields-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.settings-field { display: grid; align-content: start; gap: 7px; color: #465468; font-size: 12px; font-weight: 600; }
+.settings-field input, .settings-field select, .settings-field textarea { width: 100%; box-sizing: border-box; padding: 0 11px; border: 1px solid #dce3eb; border-radius: 7px; color: #172033; background: #fff; font: inherit; font-size: 14px; }
+.settings-field input, .settings-field select { min-height: 40px; }
+.settings-field textarea { min-height: 82px; padding-top: 10px; resize: vertical; }
+.settings-field input:focus, .settings-field select:focus, .settings-field textarea:focus { outline: 2px solid #a7f3d0; border-color: #059669; }
+.settings-short-field { width: min(100%, 340px); }
+.settings-note { margin: 10px 0 0; color: #8490a1; font-size: 11px; }
+.settings-toggle { display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; color: #344054; cursor: pointer; }
+.settings-toggle input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: #059669; }
+.settings-toggle span { display: grid; gap: 4px; }
+.settings-toggle strong { font-size: 13px; }
+.settings-toggle small { color: #8490a1; font-size: 11px; }
+.settings-actions { display: flex; align-items: center; justify-content: flex-end; gap: 15px; padding: 16px 24px; }
+.settings-feedback { flex: 1; margin: 0; font-size: 13px; }
+.settings-feedback:empty { display: none; }
+.settings-feedback.success { color: #047857; }
+.settings-feedback.error { color: #b42332; }
+@media (max-width: 640px) {
+  .settings-section { padding: 18px 16px; }
+  .settings-fields-grid { grid-template-columns: 1fr; gap: 13px; }
+  .settings-actions { align-items: stretch; flex-direction: column; padding: 15px 16px; }
+  .settings-actions .primary-button { width: 100%; }
+}

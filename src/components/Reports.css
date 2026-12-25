@@ -1,0 +1,61 @@
+.reports-page { max-width: 1320px; }
+.reports-header { margin-bottom: 24px; }
+.reports-header h1 { margin: 0 0 8px; color: #172033; font-size: 30px; letter-spacing: -.7px; }
+.reports-header p:last-child { margin: 0; color: #687589; font-size: 15px; }
+.report-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+.report-metric, .report-panel { border: 1px solid #e4eaf1; border-radius: 12px; background: #fff; box-shadow: 0 6px 18px rgba(15, 23, 42, .04); }
+.report-metric { display: grid; gap: 9px; padding: 19px 20px; }
+.report-metric span { color: #687589; font-size: 12px; font-weight: 600; }
+.report-metric strong { color: #172033; font-size: 26px; }
+.report-metric small { color: #8490a1; font-size: 11px; }
+.reports-chart-grid, .reports-lower-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+.report-panel { min-width: 0; overflow: hidden; }
+.report-panel-heading { padding: 17px 19px 12px; }
+.report-panel-heading h2 { margin: 0; color: #172033; font-size: 16px; }
+.report-panel-heading p { margin: 5px 0 0; color: #8490a1; font-size: 12px; }
+.report-empty { margin: 0; padding: 22px 19px 26px; color: #8490a1; font-size: 13px; }
+.revenue-chart { display: flex; align-items: flex-end; gap: 12px; min-height: 210px; padding: 18px 19px 16px; border-top: 1px solid #f0f2f5; }
+.revenue-column { display: flex; flex: 1; min-width: 0; height: 176px; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px; }
+.revenue-bar-value { overflow: hidden; max-width: 100%; color: #667386; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.revenue-bar-track { display: flex; width: min(100%, 38px); height: 125px; align-items: flex-end; justify-content: center; border-radius: 6px 6px 2px 2px; background: #f0f5f3; }
+.revenue-bar { width: 100%; min-height: 4px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #34d399, #059669); }
+.revenue-date { overflow: hidden; max-width: 100%; color: #8490a1; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.best-sellers { display: grid; gap: 17px; padding: 18px 19px 22px; border-top: 1px solid #f0f2f5; }
+.best-seller-label { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+.best-seller-label strong { overflow: hidden; color: #344054; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.best-seller-label span { flex: 0 0 auto; color: #8490a1; font-size: 11px; }
+.best-seller-track { height: 7px; overflow: hidden; border-radius: 8px; background: #eef2f5; }
+.best-seller-track span { display: block; height: 100%; min-width: 5px; border-radius: inherit; background: #10a678; }
+.distribution-content { display: flex; align-items: center; justify-content: center; gap: 25px; padding: 14px 18px 22px; border-top: 1px solid #f0f2f5; }
+.distribution-ring { position: relative; display: grid; width: 150px; height: 150px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: conic-gradient(#10a678 0 var(--in-percent), #e8ad36 var(--in-percent) calc(var(--in-percent) + var(--low-percent)), #d85a62 calc(var(--in-percent) + var(--low-percent)) 100%); }
+.distribution-ring::before { position: absolute; width: 108px; height: 108px; border-radius: 50%; background: #fff; content: ''; }
+.distribution-ring > span { z-index: 1; display: grid; color: #172033; font-size: 24px; font-weight: 700; text-align: center; }
+.distribution-ring small { color: #8490a1; font-size: 11px; font-weight: 500; }
+.distribution-legend { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; color: #647184; font-size: 12px; }
+.distribution-legend li { display: flex; align-items: center; gap: 8px; }
+.distribution-legend li strong { margin-left: auto; color: #172033; }
+.legend-swatch { width: 9px; height: 9px; border-radius: 3px; }
+.in-stock-swatch { background: #10a678; }
+.low-stock-swatch { background: #e8ad36; }
+.out-stock-swatch { background: #d85a62; }
+.distribution-legend .stock-unit-total { padding-top: 10px; border-top: 1px solid #edf0f4; }
+.recent-transactions { border-top: 1px solid #f0f2f5; }
+.recent-transaction { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #edf0f4; }
+.recent-transaction:last-child { border-bottom: 0; }
+.recent-transaction > div { min-width: 0; }
+.recent-transaction > div > strong { color: #344054; font-size: 12px; }
+.recent-transaction time { display: block; margin-top: 3px; color: #8490a1; font-size: 10px; }
+.recent-transaction p { overflow: hidden; margin: 7px 0 0; color: #687589; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.transaction-amount { flex: 0 0 auto; color: #047857; font-size: 13px; }
+@media (max-width: 900px) {
+  .reports-chart-grid, .reports-lower-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .report-metrics { grid-template-columns: 1fr; gap: 10px; }
+  .report-metric { gap: 5px; padding: 15px 17px; }
+  .distribution-content { align-items: flex-start; flex-direction: column; }
+  .distribution-ring { align-self: center; }
+  .distribution-legend { width: 100%; }
+  .revenue-chart { gap: 5px; padding-right: 10px; padding-left: 10px; }
+  .revenue-bar-value { font-size: 8px; }
+}

@@ -1,12 +1,13 @@
 import './Sidebar.css'
+import { BarChart3, Boxes, LayoutDashboard, Package, Settings, ShoppingCart } from 'lucide-react'
 
 const navigationItems = [
-  { label: 'Dashboard', symbol: '▦' },
-  { label: 'Products', symbol: '▣' },
-  { label: 'Inventory', symbol: '▤' },
-  { label: 'Sales', symbol: '↗' },
-  { label: 'Reports', symbol: '▤' },
-  { label: 'Settings', symbol: '⚙' },
+  { label: 'Dashboard', Icon: LayoutDashboard },
+  { label: 'Products', Icon: Package },
+  { label: 'Inventory', Icon: Boxes },
+  { label: 'Sales', Icon: ShoppingCart },
+  { label: 'Reports', Icon: BarChart3 },
+  { label: 'Settings', Icon: Settings },
 ]
 
 function Sidebar({ activePage = 'Dashboard', onNavigate }) {
@@ -20,7 +21,7 @@ function Sidebar({ activePage = 'Dashboard', onNavigate }) {
       <nav className="sidebar-navigation" aria-label="Main navigation">
         <p className="navigation-heading">WORKSPACE</p>
         <ul className="navigation-list">
-          {navigationItems.map(({ label, symbol }) => {
+          {navigationItems.map(({ label, Icon }) => {
             const isActive = label === activePage
 
             return (
@@ -34,7 +35,7 @@ function Sidebar({ activePage = 'Dashboard', onNavigate }) {
                     onNavigate(label)
                   } : undefined}
                 >
-                  <span className="navigation-icon" aria-hidden="true">{symbol}</span>
+                  <Icon className="navigation-icon" size={18} strokeWidth={1.8} aria-hidden="true" />
                   <span>{label}</span>
                   {isActive && <span className="active-indicator" aria-hidden="true" />}
                 </a>

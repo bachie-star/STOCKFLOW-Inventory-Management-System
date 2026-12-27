@@ -124,16 +124,19 @@ function Products({ products, onProductsChange, currency = 'USD' }) {
             <thead>
               <tr>
                 <th scope="col">Product ID</th><th scope="col">Product</th><th scope="col">Category</th>
-                <th scope="col">SKU</th><th scope="col">Purchase price</th><th scope="col">Selling price</th>
-                <th scope="col">Quantity</th><th scope="col">Reorder level</th><th scope="col">Actions</th>
+                <th scope="col">SKU</th><th className="numeric-cell" scope="col">Purchase price</th><th className="numeric-cell" scope="col">Selling price</th>
+                <th className="numeric-cell" scope="col">Quantity</th><th className="numeric-cell" scope="col">Reorder level</th><th scope="col">Actions</th>
               </tr>
             </thead>
             <tbody>
               {visibleProducts.map((product) => (
                 <tr key={product.id}>
                   <td>PR-{String(product.id).padStart(4, '0')}</td><td className="product-name">{product.name}</td>
-                  <td>{product.category}</td><td>{product.sku}</td><td>{formatCurrency(product.purchasePrice, currency)}</td>
-                  <td>{formatCurrency(product.sellingPrice, currency)}</td><td>{product.quantity}</td><td>{product.reorderLevel}</td>
+                  <td>{product.category}</td><td>{product.sku}</td><td className="numeric-cell">{formatCurrency(product.purchasePrice, currency)}</td>
+                  <td className="numeric-cell">{formatCurrency(product.sellingPrice, currency)}</td><td className="numeric-cell">
+                    {product.quantity <= product.reorderLevel && <span className="product-low-stock-badge">Low stock</span>}
+                    <span>{product.quantity}</span>
+                  </td><td className="numeric-cell">{product.reorderLevel}</td>
                   <td className="product-actions">
                     <button type="button" onClick={() => editProduct(product)} aria-label={`Edit ${product.name}`}>Edit</button>
                     <button type="button" onClick={() => deleteProduct(product)} aria-label={`Delete ${product.name}`}>Delete</button>

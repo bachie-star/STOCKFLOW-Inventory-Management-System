@@ -59,6 +59,4 @@
   .product-modal { padding: 20px; }
   .modal-actions { flex-direction: column-reverse; }
   .modal-actions button { width: 100%; }
-  .products-header .primary-button, .modal-actions button { min-height: 44px; }
-  .table-scroll { overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 }

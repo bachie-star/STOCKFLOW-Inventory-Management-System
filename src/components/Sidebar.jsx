@@ -1,5 +1,6 @@
 import './Sidebar.css'
-import { BarChart3, Boxes, LayoutDashboard, Package, Settings, ShoppingCart } from 'lucide-react'
+import { BarChart3, Boxes, LayoutDashboard, Menu, Package, Settings, ShoppingCart, X } from 'lucide-react'
+import { useState } from 'react'
 
 const navigationItems = [
   { label: 'Dashboard', Icon: LayoutDashboard },
@@ -11,14 +12,26 @@ const navigationItems = [
 ]
 
 function Sidebar({ activePage = 'Dashboard', onNavigate }) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  function handleNavigate(label) {
+    onNavigate?.(label)
+    setIsMenuOpen(false)
+  }
+
   return (
     <aside className="sidebar" aria-label="StockFlow sidebar">
-      <a className="sidebar-brand" href="#dashboard" aria-label="StockFlow home">
-        <span className="brand-mark" aria-hidden="true">S</span>
-        <span>Stock<span className="brand-accent">Flow</span></span>
-      </a>
+      <div className="sidebar-topbar">
+        <a className="sidebar-brand" href="#dashboard" aria-label="StockFlow home">
+          <span className="brand-mark" aria-hidden="true">S</span>
+          <span>Stock<span className="brand-accent">Flow</span></span>
+        </a>
+        <button className="sidebar-menu-button" type="button" aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={isMenuOpen} aria-controls="stockflow-navigation" onClick={() => setIsMenuOpen((open) => !open)}>
+          {isMenuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+        </button>
+      </div>
 
-      <nav className="sidebar-navigation" aria-label="Main navigation">
+      <nav id="stockflow-navigation" className={`sidebar-navigation${isMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
         <p className="navigation-heading">WORKSPACE</p>
         <ul className="navigation-list">
           {navigationItems.map(({ label, Icon }) => {
@@ -32,7 +45,7 @@ function Sidebar({ activePage = 'Dashboard', onNavigate }) {
                   aria-current={isActive ? 'page' : undefined}
                   onClick={onNavigate ? (event) => {
                     event.preventDefault()
-                    onNavigate(label)
+                    handleNavigate(label)
                   } : undefined}
                 >
                   <Icon className="navigation-icon" size={18} strokeWidth={1.8} aria-hidden="true" />

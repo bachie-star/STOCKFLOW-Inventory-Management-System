@@ -49,4 +49,6 @@
   .adjustment-form .reason-field { grid-column: auto; }
   .adjustment-form .primary-button { width: 100%; }
   .adjustment-error { margin-right: 15px; margin-left: 15px; }
+  .adjustment-form .primary-button { min-height: 44px; }
+  .table-scroll { overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 }
